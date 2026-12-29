@@ -1,0 +1,95 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #dedede;
+  padding: 5px;
+  margin: 15px;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.95em;
+}
+
+p {
+  line-height: 1.5;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+figure {
+  background-color: #ffffff;
+  color: #111111;
+  border: 5px solid #333333;
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* Chế độ xem di động (Mobile-first, không dùng media query) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* 1. Truy vấn #1: Chế độ xem máy tính bảng (từ 772px) */
+@media all and (min-width: 772px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  figure {
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  figure:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 2. Truy vấn #2: Chế độ xem màn hình lớn (từ 992px, không dùng max-width) */
+@media all and (min-width: 992px) {
+  figure:nth-child(3n) {
+    grid-column: 1 / -1;
+  }
+
+  figure {
+    border-radius: 0;
+  }
+}
+
+/* 3. Truy vấn #3: Giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 4. Truy vấn #4: Chế độ tối (Dark Mode) */
+@media (prefers-color-scheme: dark) {
+  figure {
+    background-color: #1f1f1f;
+    color: #ffeb3b;
+    border-color: #000000;
+  }
+}
